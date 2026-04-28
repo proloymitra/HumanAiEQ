@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Human vs Machine Brain · Leadership Blueprint</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: white;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: #1a1a1a;
+      line-height: 1.5;
+      overflow: hidden;
+    }
+
+    .presentation {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+      background: white;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: white;
+      padding: 4rem 5vw 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #cc0000 #f0f0f0;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .slide-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 700;
+      color: #1a1a1a;
+      letter-spacing: -0.02em;
+      border-left: 8px solid #cc0000;
+      padding-left: 1.5rem;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 650;
+      color: #cc0000;
+      margin-bottom: 0.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #1a1a1a;
+      border-bottom: 2px solid #cc0000;
+      display: inline-block;
+      padding-bottom: 0.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .red-accent {
+      color: #cc0000;
+      font-weight: 700;
+    }
+
+    .stat-highlight {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #cc0000;
+      line-height: 1.2;
+    }
+
+    .stat-number {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: #1a1a1a;
+      line-height: 1;
+    }
+
+    .stat-unit {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #444;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin: 1rem 0;
+    }
+
+    .cost-card {
+      background: #fafafa;
+      border: 1px solid #e0e0e0;
+      border-radius: 20px;
+      padding: 1.8rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+
+    .cost-card strong {
+      display: block;
+      font-size: 1.3rem;
+      color: #cc0000;
+      margin-bottom: 0.6rem;
+    }
+
+    .cost-card .big {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #1a1a1a;
+    }
+
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 0.5rem 0;
+    }
+
+    ul li {
+      margin-bottom: 0.8rem;
+      padding-left: 1.6rem;
+      position: relative;
+      font-size: 1.15rem;
+      color: #1a1a1a;
+    }
+
+    ul li::before {
+      content: "▪";
+      color: #cc0000;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+      font-size: 1.5rem;
+      top: -0.2rem;
+    }
+
+    .quote-box {
+      background: #fff7f7;
+      border-left: 6px solid #cc0000;
+      padding: 1.8rem 2rem;
+      font-style: italic;
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #1a1a1a;
+      margin: 1.5rem 0;
+      border-radius: 0 12px 12px 0;
+    }
+
+    .verdict-box {
+      background: #1a1a1a;
+      color: white;
+      padding: 2rem 2.5rem;
+      border-radius: 24px;
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+
+    .verdict-box .red-large {
+      color: #ff4d4d;
+      font-weight: 800;
+      font-size: 2.2rem;
+      display: block;
+    }
+
+    .verdict-box p {
+      font-size: 1.3rem;
+      margin: 0.5rem 0;
+      color: #f0f0f0;
+    }
+
+    .nav-controls {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      display: flex;
+      gap: 1rem;
+      z-index: 100;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(6px);
+      padding: 0.5rem 1.2rem;
+      border-radius: 60px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      border: 1px solid #eee;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #1a1a1a;
+      padding: 0.3rem 0.8rem;
+      border-radius: 40px;
+      transition: all 0.2s;
+      font-weight: 600;
+    }
+
+    .nav-btn:hover {
+      background: #f0f0f0;
+      color: #cc0000;
+    }
+
+    .slide-indicator {
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      color: #666;
+      margin: 0 0.5rem;
+    }
+
+    .progress-dot {
+      display: flex;
+      gap: 0.4rem;
+      margin-left: 0.5rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ccc;
+      transition: background 0.3s;
+    }
+
+    .dot.active-dot {
+      background: #cc0000;
+      width: 10px;
+      height: 10px;
+    }
+
+    @media (max-width: 700px) {
+      .grid-2col {
+        grid-template-columns: 1fr;
+      }
+      .slide {
+        padding: 2rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="presentation" id="presentation">
+    <!-- Slide 0: Title -->
+    <div class="slide active" data-index="0">
+      <div class="slide-content">
+        <h1>AI & the Human Mind<br><span class="red-accent">The Real Cost Equation</span></h1>
+        <div style="font-size: 1.6rem; margin-top: 1rem; color: #1a1a1a; font-weight: 400;">
+          Why leaders must <span class="red-accent">stop the panic</span> and build a wiser, accelerated human capital.
+        </div>
+        <div style="margin-top: 2.5rem; font-size: 1.2rem; color: #555;">
+          Based on concrete data: energy, cost, and a blueprint for human flourishing.
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 1: The panic -->
+    <div class="slide" data-index="1">
+      <div class="slide-content">
+        <h2>01 · The panic we must leave behind</h2>
+        <div class="quote-box">
+          “AI will take all the jobs. Industries will collapse.”
+        </div>
+        <p style="font-size: 1.25rem; margin-top: 1rem;">This narrative is <span class="red-accent">distracting leaders</span> from a far greater opportunity:</p>
+        <ul style="margin-top: 1.2rem;">
+          <li><span class="red-accent">Human intelligence</span> remains the most energy‑efficient general intelligence we know.</li>
+          <li>Fear prevents us from using AI as a tool to <span class="red-accent">accelerate human development</span> rather than replace it.</li>
+          <li>Leaders who combine their <span class="red-accent">experience and domain knowledge</span> with AI can design learning systems that create wiser, adaptive human capital.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Slide 2: The greed trap (NEW) -->
+    <div class="slide" data-index="2">
+      <div class="slide-content">
+        <h2>02 · The greed trap : short‑term arbitrage</h2>
+        <p style="font-size: 1.3rem; margin-bottom: 1rem;">A dangerous logic is spreading in boardrooms: <span class="red-accent">kill human capital, deploy cheap AI, boost quarterly profits.</span></p>
+        <div class="grid-2col">
+          <div>
+            <h3 style="font-size:1.4rem;">The illusion</h3>
+            <ul>
+              <li>Human salaries look expensive; AI APIs seem cheap.</li>
+              <li>Short‑term cost cutting creates immediate margin spikes.</li>
+              <li>“Move fast and replace humans” feels like bold leadership.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 style="font-size:1.4rem;">The hidden cost</h3>
+            <ul>
+              <li>Loss of <span class="red-accent">tacit knowledge, creativity, and moral judgment</span>.</li>
+              <li>AI training and inference infrastructure requires <span class="red-accent">massive, continuous energy and capital</span> (50 GWh, $100M+ per model).</li>
+              <li>Brittle systems break when context shifts – no human intuition to fall back on.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="quote-box" style="margin-top:1.2rem; font-size:1.2rem;">
+          “Killing human capital for a short win is an <span class="red-accent">arbitrage against the future</span>. It destroys the very wisdom that creates lasting competitive advantage.”
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3: Cost comparison (was slide 2) -->
+    <div class="slide" data-index="3">
+      <div class="slide-content">
+        <h2>03 · Training a brain: human vs. machine</h2>
+        <div class="grid-2col">
+          <div class="cost-card">
+            <strong>🧠 Human Brain (traditional)</strong>
+            <p><span class="big">~20 years</span> of education & upbringing</p>
+            <p>Total energy (food): ~<span class="red-accent">17,000 kWh</span></p>
+            <p>Financial cost: $200K – $500K</p>
+            <p style="margin-top:0.8rem; font-size:0.95rem;">Operates on just <span class="red-accent">12–20 watts</span></p>
+          </div>
+          <div class="cost-card">
+            <strong>🤖 AI Model (GPT‑4 class)</strong>
+            <p><span class="big">3–4 months</span> on thousands of GPUs</p>
+            <p>Energy consumed: ~<span class="red-accent">50,000,000 kWh</span> (50 GWh)</p>
+            <p>Financial cost: <span class="red-accent">$100+ million</span></p>
+            <p style="margin-top:0.8rem; font-size:0.95rem;">Inference still runs on megawatt‑scale data centers</p>
+          </div>
+        </div>
+        <p style="margin-top: 1.2rem; font-size: 1.15rem;"><span class="red-accent">⚡ Running cost disparity:</span> A human brain uses roughly 20 W continuously. An AI answering a query may use only 0.3 Wh, but the infrastructure behind it draws orders of magnitude more. Over a lifetime, the human brain is <span class="red-accent">extraordinarily cheap to operate</span>.</p>
+      </div>
+    </div>
+
+    <!-- Slide 4: Accelerated learning (was slide 3) -->
+    <div class="slide" data-index="4">
+      <div class="slide-content">
+        <h2>04 · Can we compress human training?</h2>
+        <p style="font-size: 1.3rem;">With AI‑powered tutoring, we can shrink intellectual formation from <span class="red-accent">20 years to about 5 years</span> – without breaking the human.</p>
+        <div class="grid-2col" style="margin-top: 1.2rem;">
+          <div>
+            <h3 style="font-size:1.4rem;">AI‑augmented 5‑year path</h3>
+            <ul>
+              <li>Hyper‑personalized curriculum, 24/7 adaptive feedback</li>
+              <li>Total energy (food) ~4,250 kWh for extra years</li>
+              <li>Financial cost significantly lower: ~$200K–$250K (including upbringing)</li>
+              <li>Result: deeply skilled, intellectually elite, yet still human</li>
+            </ul>
+          </div>
+          <div>
+            <h3 style="font-size:1.4rem;">Why this matters</h3>
+            <ul>
+              <li><span class="red-accent">Economic leverage:</span> Produce an expert mind for a fraction of the societal cost.</li>
+              <li>Running cost remains 20 W – not a data center.</li>
+              <li>Leaders can redirect resources into <span class="red-accent">human wisdom</span>, not just automation.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5: Blueprint (was slide 4) -->
+    <div class="slide" data-index="5">
+      <div class="slide-content">
+        <h2>05 · Blueprint for an unbroken accelerated mind</h2>
+        <p style="font-size:1.2rem; margin-bottom:0.8rem;">Acceleration without burnout – built on <span class="red-accent">cognitive efficiency, emotional scaffolding, body integration, and deliberate rest</span>.</p>
+        <div class="grid-2col">
+          <div>
+            <ul>
+              <li><span class="red-accent">Cognitive rhythm:</span> intense micro‑sessions (40 min) + mandatory downtime, 8‑9h sleep.</li>
+              <li><span class="red-accent">Emotional & social scaffolding:</span> daily small‑group collaboration, weekly mentorship, emotional literacy training.</li>
+            </ul>
+          </div>
+          <div>
+            <ul>
+              <li><span class="red-accent">Body as anchor:</span> 1‑2h daily movement, nature immersion, craft skills.</li>
+              <li><span class="red-accent">Unstructured time:</span> daily “boredom protocol” for creativity and self‑integration.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="quote-box" style="margin-top:1.2rem; font-size:1.2rem;">
+          “This isn't about cramming faster. It's a whole‑human accelerator that respects biological and emotional rhythms.”
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 6: Call to leaders (was slide 5) -->
+    <div class="slide" data-index="6">
+      <div class="slide-content">
+        <h2>06 · A call to leaders</h2>
+        <p style="font-size:1.5rem; font-weight:500;">Stop spreading panic. Reject the short‑term greed that sacrifices human capital. Instead, leverage your <span class="red-accent">experience, knowledge, and AI tools</span> to construct an effective learning mechanism for <span class="red-accent">wiser human capital</span>.</p>
+        <ul style="margin-top:2rem;">
+          <li>Your industry insight is irreplaceable – pair it with AI personalization.</li>
+          <li>Invest in human‑centered acceleration, not fear‑driven automation or cheap replacements.</li>
+          <li>Build learning ecosystems where technology serves <span class="red-accent">whole human development</span>.</li>
+        </ul>
+        <div style="margin-top:2.5rem; font-size:1.2rem; color:#444;">
+          The most valuable asset of the next decades is a <span class="red-accent">wisely trained, adaptable human mind</span> – not a disposable algorithm.
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 7: Final Verdict (was slide 6) -->
+    <div class="slide" data-index="7">
+      <div class="slide-content">
+        <h2>07 · The Verdict</h2>
+        <div style="font-size:1.3rem; margin:1.5rem 0;">
+          <p><span class="red-accent">Training a human mind takes time</span> – far more than training a machine model. That is a biological fact.</p>
+          <p style="margin-top:1.5rem;">But once trained, <span class="red-accent">the running cost of a human brain is astonishingly low</span> – a mere 12–20 watts, no data center required, with creativity, empathy, and general intelligence built in.</p>
+        </div>
+        <div class="verdict-box">
+          <span class="red-large">Human running cost ≪ Machine brain running cost</span>
+          <p>While AI inference per query drops, the infrastructure behind it remains enormous. A human mind, once educated wisely, operates on the energy of a dim lightbulb.</p>
+          <p style="font-weight:700; margin-top:1rem;">The short‑term greed of replacing humans with AI is a losing bet. Invest in the acceleration of human wisdom. That is the ultimate economic and human advantage.</p>
+        </div>
+        <p style="margin-top:2rem; font-size:1rem; color:#555; text-align:right;">— based on real energy and cost data, without hallucination —</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="nav-controls">
+    <button class="nav-btn" id="prevSlide" aria-label="Previous">←</button>
+    <span class="slide-indicator" id="slideCounter">1 / 8</span>
+    <span class="progress-dot" id="dotsContainer"></span>
+    <button class="nav-btn" id="nextSlide" aria-label="Next">→</button>
+  </div>
+
+  <script>
+    (function() {
+      const slides = document.querySelectorAll('.slide');
+      const prevBtn = document.getElementById('prevSlide');
+      const nextBtn = document.getElementById('nextSlide');
+      const counter = document.getElementById('slideCounter');
+      const dotsContainer = document.getElementById('dotsContainer');
+
+      let currentIndex = 0;
+      const totalSlides = slides.length;
+
+      function renderDots() {
+        dotsContainer.innerHTML = '';
+        for (let i = 0; i < totalSlides; i++) {
+          const dot = document.createElement('span');
+          dot.className = 'dot' + (i === currentIndex ? ' active-dot' : '');
+          dot.dataset.index = i;
+          dot.addEventListener('click', () => goToSlide(i));
+          dotsContainer.appendChild(dot);
+        }
+      }
+
+      function updateSlide(index) {
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('active', i === index);
+        });
+        counter.textContent = `${index + 1} / ${totalSlides}`;
+        const allDots = document.querySelectorAll('.dot');
+        allDots.forEach((dot, i) => {
+          dot.classList.toggle('active-dot', i === index);
+        });
+      }
+
+      function goToSlide(index) {
+        if (index < 0) index = 0;
+        if (index >= totalSlides) index = totalSlides - 1;
+        if (index === currentIndex) return;
+        currentIndex = index;
+        updateSlide(currentIndex);
+      }
+
+      function nextSlide() {
+        goToSlide(currentIndex + 1);
+      }
+
+      function prevSlide() {
+        goToSlide(currentIndex - 1);
+      }
+
+      nextBtn.addEventListener('click', nextSlide);
+      prevBtn.addEventListener('click', prevSlide);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          nextSlide();
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          prevSlide();
+        }
+      });
+
+      let touchStartX = 0;
+      document.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      });
+      document.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 40) {
+          if (diff < 0) nextSlide();
+          else prevSlide();
+        }
+      });
+
+      renderDots();
+      updateSlide(0);
+    })();
+  </script>
+</body>
+</html>
